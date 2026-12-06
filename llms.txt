@@ -13,6 +13,7 @@
 
 My open-source projects:
 
+- [LobsterOne-Mac](https://github.com/OnSilent-Pty-Ltd/LobsterOne-Mac): the LobsterOne Mac app, open source. A free menu bar app for developers who work with Claude Code, Codex and Mistral Vibe: connect your tools, work faster with them, put a crew beside you and keep an eye on the bill. Swift, Apache 2.0 licence.
 - [house-rules](https://github.com/pierresauvignon/house-rules): nine short principles for AI coding agents, covering voice, ambition, truth, cost, delegation, efficiency, craft and security. Public domain (CC0).
 - [Property-map](https://github.com/pierresauvignon/Property-map): a shared notebook for two people buying a house together, with every property on one map, both people's scores, comments, photos, documents and visits. Plain HTML/JS front end and a single AWS Lambda. MIT licence.
 
