@@ -68,7 +68,8 @@ mark{background:none;color:var(--ink);background-image:linear-gradient(transpare
 /* ---------- top bar ---------- */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:rgba(21,16,26,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--line)}
-.top:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* body>.top: the card pile also uses a .top class for its front card */
+body>.top:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .top .w{position:relative;display:flex;align-items:center;gap:.6rem;min-height:var(--top)}
 .me{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.2rem;color:var(--ink);margin-right:auto;white-space:nowrap}
 .me img{width:2rem;height:2rem;border-radius:50%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(.7);transition:.25s;margin-right:-2.6rem}
@@ -472,8 +473,12 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
 .sh-art{width:clamp(3.8rem,8vw,5.6rem);height:auto;align-self:center;filter:drop-shadow(0 0 18px rgba(255,138,91,.28)) drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
 .sh-art.kite{rotate:-10deg}
 /* last light at Cottesloe, an 8:1 strip under the contact card */
-.shore{width:100vw;margin:clamp(2rem,6vw,4rem) 0 0 calc(50% - 50vw);line-height:0}
-.shore img{width:100%;height:clamp(7rem,12.5vw,16rem);object-fit:cover;object-position:58% 50%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+/* last light at Cottesloe: the sky rises out of the page, the beach sinks back into it, and the footer sits in that fade */
+.shore{position:relative;width:100vw;margin:clamp(1.5rem,4vw,3rem) 0 0 calc(50% - 50vw);line-height:0;pointer-events:none}
+.shore img{width:100%;height:clamp(11rem,19vw,24rem);object-fit:cover;object-position:58% 62%;
+  -webkit-mask:linear-gradient(transparent,rgba(0,0,0,.4) 20%,#000 44%,#000 60%,rgba(0,0,0,.45) 80%,transparent 97%);
+  mask:linear-gradient(transparent,rgba(0,0,0,.4) 20%,#000 44%,#000 60%,rgba(0,0,0,.45) 80%,transparent 97%)}
+.shore+footer{position:relative;z-index:1;margin-top:-1.6rem;text-shadow:0 1px 10px var(--bg)}
 @media (prefers-reduced-motion:reduce){.sh-art{animation:none}}
 
 </style>
