@@ -68,7 +68,6 @@ mark{background:none;color:var(--ink);background-image:linear-gradient(transpare
 /* ---------- top bar ---------- */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:rgba(21,16,26,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--line)}
-/* body>.top: the card pile also uses a .top class for its front card */
 body>.top:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .top .w{position:relative;display:flex;align-items:center;gap:.6rem;min-height:var(--top)}
 .me{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.2rem;color:var(--ink);margin-right:auto;white-space:nowrap}
@@ -259,7 +258,7 @@ section{padding-block:clamp(3.5rem,9vw,7rem);border-top:1px solid var(--line)}
 /* made here as a pile: cards share one grid cell, --o is the place in the pile (0 = top); hovering, tapping or tabbing to a card behind pulls it out and puts it on top */
 .made.js .mine{padding-bottom:calc(var(--n)*22px)}
 .made.js .tag-card{grid-area:1/1;z-index:calc(20 - var(--o));transform:translate(calc(var(--o)*10px),calc(var(--o)*22px)) rotate(calc(var(--o)*3deg - 1.6deg));filter:brightness(calc(1 - var(--o)*.08));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
-.made.js .tag-card.top:hover{transform:rotate(0) translateY(-4px)}
+.made.js .tag-card.front:hover{transform:rotate(0) translateY(-4px)}
 .made.js .tag-card.pull{animation:pull .6s cubic-bezier(.3,.7,.3,1)}
 @keyframes pull{0%{transform:var(--was);z-index:1}45%{z-index:1}50%{transform:translate(58%,-10px) rotate(6deg)}55%,100%{z-index:40}}
 .tag-card::before{content:"";position:absolute;top:-.8rem;left:50%;width:6.5rem;height:1.6rem;transform:translateX(-50%) rotate(-3deg);background:rgba(244,167,196,.55);box-shadow:0 1px 2px rgba(0,0,0,.15)}
@@ -745,7 +744,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&topBar.classList.co
 bind();
 const made=document.querySelector('.made'),cards=made?[...made.querySelectorAll('.tag-card')]:[];
 if(cards.length>1){const order=cards.slice(),pos=o=>`translate(${o*10}px,${o*22}px) rotate(${o*3-1.6}deg)`;let lock=false;
- const place=()=>order.forEach((c,o)=>{c.style.setProperty('--o',o);c.classList.toggle('top',!o)});
+ const place=()=>order.forEach((c,o)=>{c.style.setProperty('--o',o);c.classList.toggle('front',!o)});
  const promote=c=>{const o=order.indexOf(c);if(o<1)return;c.style.setProperty('--was',pos(o));order.splice(o,1);order.unshift(c);place();c.classList.remove('pull');void c.offsetWidth;c.classList.add('pull')};
  made.querySelector('.mine').style.setProperty('--n',cards.length-1);place();made.classList.add('js');
  made.querySelector('h3 .note').textContent=(matchMedia('(hover:hover)').matches?'hover':'tap')+' the one behind';
