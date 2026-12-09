@@ -27,6 +27,7 @@ Other people's projects I follow:
 
 Weekly gatherings of things I read on the state of the industry. [All issues](https://pierresauvignon.github.io/bugle/)
 
+- [Jensen can’t recall, and the maths behind the internet starts to wobble](https://pierresauvignon.github.io/bugle/jensen-cant-recall/) (9 December 2026)
 - [The loophole closes, Southeast Asia freezes, and still nobody will say a number](https://pierresauvignon.github.io/bugle/the-loophole-closes/) (4 December 2026)
 - [A proof nobody can read, and Jensen comes back after eleven days](https://pierresauvignon.github.io/bugle/a-proof-nobody-can-read/) (25 November 2026)
 - [Jensen is out, Anthropic prices tomorrow, and nobody wants another middleman](https://pierresauvignon.github.io/bugle/jensen-is-out/) (18 November 2026)
