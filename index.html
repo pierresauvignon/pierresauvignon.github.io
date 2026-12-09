@@ -68,6 +68,7 @@ mark{background:none;color:var(--ink);background-image:linear-gradient(transpare
 /* ---------- top bar ---------- */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:rgba(21,16,26,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--line)}
+.top:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .top .w{position:relative;display:flex;align-items:center;gap:.6rem;min-height:var(--top)}
 .me{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.2rem;color:var(--ink);margin-right:auto;white-space:nowrap}
 .me img{width:2rem;height:2rem;border-radius:50%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(.7);transition:.25s;margin-right:-2.6rem}
@@ -435,32 +436,40 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
    Each layer scrolls at its own speed and the sky turns to night as the hero leaves the screen.
    With reduced motion, or before the layers load, the flat 4K plate shows instead. ---------- */
 .stage{--sw:max(100vw,calc(62svh * 16 / 9));--night:0;position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);margin-top:calc(-1 * var(--top));
-  height:max(calc(var(--sw) * .5625 + clamp(14rem,40vh,26rem)),94svh);display:flex;align-items:flex-start;
-  background:linear-gradient(var(--bg) var(--top),#5b5373 calc(100% - var(--sw) * .5625))}
-.stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--night);background:linear-gradient(var(--bg) var(--top),#1d1b28 calc(100% - var(--sw) * .5625))}
+  --copy:44rem;height:max(calc(var(--sw) * .5625 + 4rem),calc(var(--sw) * .5625 * .613 + var(--copy)),94svh);display:flex;align-items:flex-start;
+  background:linear-gradient(var(--bg),#5b5373 calc(100% - var(--sw) * .5625))}
+.stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--night);background:linear-gradient(var(--bg),#1d1b28 calc(100% - var(--sw) * .5625))}
 .scene{position:absolute;inset:0;z-index:0;pointer-events:none}
 .scene img{position:absolute;bottom:0;left:56%;width:var(--sw);max-width:none;height:auto;translate:-56% var(--py,0px);will-change:translate}
 .scene .sky{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
 .scene .ly,.scene .night{display:none}
 .scene.live .ly,.scene.live .night{display:block}.scene.live .flat{display:none}
 .scene .night{opacity:var(--night)}
+.scene .dim{position:absolute;bottom:0;left:0;right:0;height:calc(var(--sw) * .5625);opacity:calc(var(--night) * .9);mix-blend-mode:multiply;background:linear-gradient(transparent 36%,#6d5a86 52%,#5a4a74)}
+.scene:not(.live) .dim{display:none}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:7rem;z-index:1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .stage-copy{position:relative;z-index:2;width:100%;max-width:var(--wide);margin:0 auto;padding:calc(var(--top) + clamp(2rem,7vh,5rem)) max(16px,var(--pad)) 0}
-.stage-copy>div{max-width:40rem;text-shadow:0 1px 18px rgba(21,16,26,.55)}
+.stage-copy>div{position:relative;max-width:40rem;text-shadow:0 1px 18px rgba(21,16,26,.55)}
+.stage-copy>div::before{content:"";position:absolute;inset:-6rem -14rem -6rem -12rem;z-index:-1;pointer-events:none;background:radial-gradient(farthest-side,rgba(21,16,26,.34),rgba(21,16,26,.28) 50%,rgba(21,16,26,.12) 78%,transparent)}
 .stage .kick{display:flex;align-items:center;gap:.7rem;color:var(--ink)}
 .stage .kick img{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid var(--coral);flex:none}
 .stage h1{font-size:clamp(2.5rem,5.6vw,5.4rem);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
 .stage .lede{color:var(--ink)}
+.stage mark{background-image:linear-gradient(transparent 84%,rgba(246,239,228,.75) 84%,rgba(246,239,228,.75) 93%,transparent 93%)}
 .stage .btn:not(.pri){background:rgba(21,16,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-@media (max-width:700px){.stage-copy{padding-top:calc(var(--top) + 1.5rem)}.stage .lede{font-size:1em}}
+/* the tallest tower tops out 38.7% down the scene; --copy is the room the copy needs above it */
+@media (max-width:700px){.stage{--copy:33rem}.stage-copy{padding-top:calc(var(--top) + 1.5rem)}.stage .lede{font-size:1em}}
 .lb-mast{line-height:0}.lb-mast svg{width:100%;max-width:30rem;height:auto;overflow:visible}
 /* generated die-cut objects: tools on pegs, a mug on the bench shelf, spot art beside two headings */
 .pegs{display:flex;justify-content:flex-end;align-items:flex-start;gap:clamp(1rem,3vw,2.2rem);margin:-.4rem .4rem 1.2rem;min-height:6.5rem}
+.pegs span{position:relative;display:block;padding-top:1.1rem}
+.pegs span::before{content:"";position:absolute;top:-.35rem;left:50%;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:#0d0a10;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.pegs span::after{content:"";position:absolute;top:0;left:50%;width:.5rem;height:1.4rem;margin-left:-.25rem;border:2px solid #8d7d86;border-top:0;border-radius:0 0 .4rem .4rem}
 .pegs img{width:auto;height:6.5rem;transform-origin:50% 4%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.34,1.6,.45,1)}
-.pegs img:nth-child(1){rotate:-8deg}.pegs img:nth-child(2){rotate:4deg;height:5.5rem}.pegs img:nth-child(3){rotate:-3deg}
-.pegs img:hover{transform:rotate(9deg)}.pegs img:nth-child(even):hover{transform:rotate(-9deg)}
+.pegs span:nth-child(1) img{rotate:-8deg}.pegs span:nth-child(2) img{rotate:4deg;height:5.5rem}.pegs span:nth-child(3) img{rotate:-3deg}
+.pegs span:hover img{transform:rotate(9deg)}.pegs span:nth-child(even):hover img{transform:rotate(-9deg)}
 .mug{position:absolute;right:clamp(1rem,4vw,3rem);bottom:.55rem;width:clamp(3.6rem,7vw,5rem);height:auto;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));pointer-events:none}
-.sh-art{width:clamp(3.8rem,8vw,5.6rem);height:auto;align-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
+.sh-art{width:clamp(3.8rem,8vw,5.6rem);height:auto;align-self:center;filter:drop-shadow(0 0 18px rgba(255,138,91,.28)) drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
 .sh-art.kite{rotate:-10deg}
 /* last light at Cottesloe, an 8:1 strip under the contact card */
 .shore{width:100vw;margin:clamp(2rem,6vw,4rem) 0 0 calc(50% - 50vw);line-height:0}
@@ -511,6 +520,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
    <img class="ly" data-depth=".2" src="img/dusk/layer-2-2000.webp" srcset="img/dusk/layer-2-1200.webp 1200w, img/dusk/layer-2-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
    <img class="ly" data-depth=".1" src="img/dusk/layer-3-2000.webp" srcset="img/dusk/layer-3-1200.webp 1200w, img/dusk/layer-3-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
    <img class="ly" data-depth="0" src="img/dusk/layer-4-2000.webp" srcset="img/dusk/layer-4-1200.webp 1200w, img/dusk/layer-4-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <div class="dim"></div>
   </div>
   <div class="stage-copy"><div><span class="kick"><img src="img/pierre-hero.jpg" alt="" width="880" height="1100">Pierre Sauvignon · Entrepreneur with a product bias.</span>
     <h1>I turn ideas into products people <span class="u">pay for.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C40 6 90 4 130 8S185 15 197 9"/></svg></span></h1><p class="lede">Nearly two decades across Sydney and Perth: incubating <mark>100+ startups</mark>, growing a cabin business from idea to profit and now <mark>shipping with AI</mark>.</p><div class="cta"><button class="btn pri" type="button" data-copy>Copy my email</button><a class="btn" href="https://www.linkedin.com/in/pierresauvignon">LinkedIn ↗</a></div></div></div>
@@ -613,7 +623,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
  <div class="foot"><span class="go">Read the case study <b>→</b></span><a class="host" href="https://onsilent.com">onsilent.com ↗</a></div></div></article></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
  <section id="workbench"><div class="wide-head"><div><div class="sh"><h2>On the work bench</h2><span class="note">the tinkering zone</span></div>
    <p>Open-source things I’ve made, and other people’s projects I keep picking up.</p></div></div>
-  <div class="bench"><div class="pegs" aria-hidden="true"><img src="img/dusk/masking-tape.webp" alt="" width="480" height="480" loading="lazy"><img src="img/dusk/screwdriver.webp" alt="" width="480" height="480" loading="lazy"><img src="img/dusk/soldering-iron.webp" alt="" width="480" height="480" loading="lazy"></div><img class="mug" src="img/dusk/lobster-mug.webp" alt="" width="480" height="480" loading="lazy" aria-hidden="true"><div class="bench-grid">
+  <div class="bench"><div class="pegs" aria-hidden="true"><span><img src="img/dusk/masking-tape.webp" alt="" width="480" height="480" loading="lazy"></span><span><img src="img/dusk/screwdriver.webp" alt="" width="480" height="480" loading="lazy"></span><span><img src="img/dusk/soldering-iron.webp" alt="" width="480" height="480" loading="lazy"></span></div><img class="mug" src="img/dusk/lobster-mug.webp" alt="" width="480" height="480" loading="lazy" aria-hidden="true"><div class="bench-grid">
    <div class="made"><h3><img src="img/bench/pierresauvignon.png" alt="" width="64" height="64">Made here<span class="note" aria-hidden="true"></span></h3><div class="mine">
     <a class="tag-card" href="https://github.com/OnSilent-Pty-Ltd/LobsterOne-Mac"><span class="stamp">Apache 2.0</span>
      <span class="who"><img src="icons/lobsterone.png" alt="" width="64" height="64" loading="lazy"><span><small>OnSilent-Pty-Ltd /</small><strong>LobsterOne-Mac</strong></span></span>
