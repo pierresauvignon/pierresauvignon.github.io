@@ -431,6 +431,42 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);opacity:0;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:500;padding:.6rem 1.1rem;border-radius:999px;transition:.2s;z-index:80;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- dusk stage: a generated Perth scene (Nano Banana 3), split into five depth layers.
+   Each layer scrolls at its own speed and the sky turns to night as the hero leaves the screen.
+   With reduced motion, or before the layers load, the flat 4K plate shows instead. ---------- */
+.stage{--sw:max(100vw,calc(62svh * 16 / 9));--night:0;position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);margin-top:calc(-1 * var(--top));
+  height:max(calc(var(--sw) * .5625 + clamp(14rem,40vh,26rem)),94svh);display:flex;align-items:flex-start;
+  background:linear-gradient(var(--bg) var(--top),#5b5373 calc(100% - var(--sw) * .5625))}
+.stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--night);background:linear-gradient(var(--bg) var(--top),#1d1b28 calc(100% - var(--sw) * .5625))}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene img{position:absolute;bottom:0;left:56%;width:var(--sw);max-width:none;height:auto;translate:-56% var(--py,0px);will-change:translate}
+.scene .sky{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.scene .ly,.scene .night{display:none}
+.scene.live .ly,.scene.live .night{display:block}.scene.live .flat{display:none}
+.scene .night{opacity:var(--night)}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:7rem;z-index:1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.stage-copy{position:relative;z-index:2;width:100%;max-width:var(--wide);margin:0 auto;padding:calc(var(--top) + clamp(2rem,7vh,5rem)) max(16px,var(--pad)) 0}
+.stage-copy>div{max-width:40rem;text-shadow:0 1px 18px rgba(21,16,26,.55)}
+.stage .kick{display:flex;align-items:center;gap:.7rem;color:var(--ink)}
+.stage .kick img{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid var(--coral);flex:none}
+.stage h1{font-size:clamp(2.5rem,5.6vw,5.4rem);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+.stage .lede{color:var(--ink)}
+.stage .btn:not(.pri){background:rgba(21,16,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (max-width:700px){.stage-copy{padding-top:calc(var(--top) + 1.5rem)}.stage .lede{font-size:1em}}
+.lb-mast{line-height:0}.lb-mast svg{width:100%;max-width:30rem;height:auto;overflow:visible}
+/* generated die-cut objects: tools on pegs, a mug on the bench shelf, spot art beside two headings */
+.pegs{display:flex;justify-content:flex-end;align-items:flex-start;gap:clamp(1rem,3vw,2.2rem);margin:-.4rem .4rem 1.2rem;min-height:6.5rem}
+.pegs img{width:auto;height:6.5rem;transform-origin:50% 4%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.34,1.6,.45,1)}
+.pegs img:nth-child(1){rotate:-8deg}.pegs img:nth-child(2){rotate:4deg;height:5.5rem}.pegs img:nth-child(3){rotate:-3deg}
+.pegs img:hover{transform:rotate(9deg)}.pegs img:nth-child(even):hover{transform:rotate(-9deg)}
+.mug{position:absolute;right:clamp(1rem,4vw,3rem);bottom:.55rem;width:clamp(3.6rem,7vw,5rem);height:auto;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));pointer-events:none}
+.sh-art{width:clamp(3.8rem,8vw,5.6rem);height:auto;align-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
+.sh-art.kite{rotate:-10deg}
+/* last light at Cottesloe, an 8:1 strip under the contact card */
+.shore{width:100vw;margin:clamp(2rem,6vw,4rem) 0 0 calc(50% - 50vw);line-height:0}
+.shore img{width:100%;height:clamp(7rem,12.5vw,16rem);object-fit:cover;object-position:58% 50%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+@media (prefers-reduced-motion:reduce){.sh-art{animation:none}}
+
 </style>
   <script type="application/ld+json">
   {
@@ -466,10 +502,19 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu><span class="cur">Menu</span><span class="vh"> (sections)</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
  <nav class="nav" id="menu" aria-label="Sections"><a href="#experience">Career</a><a href="#profile">Profile</a><a href="#bugle">Le Bugle</a><a href="#explained">AI, explained</a><a href="#building">Building now</a><a href="#workbench">Work bench</a><a href="#offclock">Off the clock</a><a href="#lens">Photography</a><a href="#opinions">Opinions</a><a href="#contact">Get in touch</a></nav></div></div>
 <div class="w">
- <header class="hero">
-   <figure class="portrait"><img src="img/pierre-hero.jpg" alt="Pierre with his youngest son on his shoulders" width="880" height="1100" fetchpriority="high"></figure>
-   <div><span class="kick">Pierre Sauvignon · Entrepreneur with a product bias.</span>
-    <h1>I turn ideas into products people <span class="u">pay for.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C40 6 90 4 130 8S185 15 197 9"/></svg></span></h1><p class="lede">Nearly two decades across Sydney and Perth: incubating <mark>100+ startups</mark>, growing a cabin business from idea to profit and now <mark>shipping with AI</mark>.</p><div class="cta"><button class="btn pri" type="button" data-copy>Copy my email</button><a class="btn" href="https://www.linkedin.com/in/pierresauvignon">LinkedIn ↗</a></div></div></header>
+ <header class="stage">
+  <div class="scene" aria-hidden="true">
+   <img class="flat sky" src="img/dusk/dusk-2000.webp" srcset="img/dusk/dusk-1200.webp 1200w, img/dusk/dusk-2000.webp 2000w, img/dusk/dusk-3840.webp 3840w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530" fetchpriority="high">
+   <img class="ly sky" data-depth=".45" src="img/dusk/layer-0-2000.webp" srcset="img/dusk/layer-0-1200.webp 1200w, img/dusk/layer-0-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <img class="ly sky night" data-depth=".45" src="img/dusk/night-sky-2000.webp" srcset="img/dusk/night-sky-1200.webp 1200w, img/dusk/night-sky-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <img class="ly" data-depth=".32" src="img/dusk/layer-1-2000.webp" srcset="img/dusk/layer-1-1200.webp 1200w, img/dusk/layer-1-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <img class="ly" data-depth=".2" src="img/dusk/layer-2-2000.webp" srcset="img/dusk/layer-2-1200.webp 1200w, img/dusk/layer-2-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <img class="ly" data-depth=".1" src="img/dusk/layer-3-2000.webp" srcset="img/dusk/layer-3-1200.webp 1200w, img/dusk/layer-3-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+   <img class="ly" data-depth="0" src="img/dusk/layer-4-2000.webp" srcset="img/dusk/layer-4-1200.webp 1200w, img/dusk/layer-4-2000.webp 2000w" sizes="max(100vw, 110svh)" alt="" width="2720" height="1530">
+  </div>
+  <div class="stage-copy"><div><span class="kick"><img src="img/pierre-hero.jpg" alt="" width="880" height="1100">Pierre Sauvignon · Entrepreneur with a product bias.</span>
+    <h1>I turn ideas into products people <span class="u">pay for.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C40 6 90 4 130 8S185 15 197 9"/></svg></span></h1><p class="lede">Nearly two decades across Sydney and Perth: incubating <mark>100+ startups</mark>, growing a cabin business from idea to profit and now <mark>shipping with AI</mark>.</p><div class="cta"><button class="btn pri" type="button" data-copy>Copy my email</button><a class="btn" href="https://www.linkedin.com/in/pierresauvignon">LinkedIn ↗</a></div></div></div>
+ </header>
  <section id="experience"><div class="sh"><h2>Career</h2><span class="note">the short version</span></div><div class="career"><div class="story"><p>I started my first business in France straight out of high school. In my twenties I moved to Sydney and joined <a href="https://www.afr.com/technology/end-of-an-era-as-aussie-startup-pioneers-pollenizer-call-it-a-day-20170228-gun90e">Pollenizer</a>, Australia’s first web incubator, where I became Head of Product and built the team that launched 100+ startups. I coached 30+ of them directly, using a program we developed and later published as the book <a href="https://www.smartcompany.com.au/startupsmart/how-australias-top-start-up-incubators-performed-in-2012/">Startup Focus</a>. It worked: one of those startups, Spreets, <a href="http://anthillonline.com/spreets-sold-for-40-million-in-the-biggest-and-fastest-group-buying-deal-of-the-year-so-far/">sold to Yahoo!7 for AU$40M</a>.</p><p>In 2019 I moved to Perth and started <a href="https://heyscape.com.au">Heyscape</a> inside RAC’s innovation hub, growing it from an idea into a profitable business with 25 off-grid cabins across seven sites.</p><p>Today I <a href="#building">build my own AI products</a> and lead AI projects on contract. Most recently, at <a href="https://www.respondent.io">Respondent.io</a>, I built an AI platform that runs their recruitment campaigns.</p></div><div class="rcpt"><a class="app app-lobsterone" href="lobsterone/" data-name="LobsterOne" aria-label="LobsterOne case study"><img src="icons/lobsterone.png" alt="" width="64" height="64"></a><a class="app app-tigersoup" href="tigersoup/" data-name="TigerSoup" aria-label="TigerSoup case study"><img src="icons/tigersoup.png" alt="" width="64" height="64"></a><a class="app app-onreplay" href="onreplay/" data-name="OnReplay" aria-label="OnReplay case study"><img src="icons/onreplay.png" alt="" width="64" height="64"></a><a class="app app-onsilent" href="onsilent/" data-name="OnSilent" aria-label="OnSilent case study"><img src="icons/onsilent.png" alt="" width="64" height="64"></a><aside class="receipt" aria-label="Skills, with where each was proven">
    <div class="rh">Pierre Sauvignon</div><div class="rs">Skills, used in production</div><hr>
    <ul class="items"><li><b>AWS serverless</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>Lambda · Step Functions · SQS · API Gateway</small></li><li><b>Infrastructure as code</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>CDK · CloudFormation · GitHub OIDC</small></li><li><b>AI &amp; LLMs</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>Claude · OpenAI · Gemini · Kling</small></li><li><b>Realtime voice</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>OpenAI Realtime · Twilio · ECS Fargate</small></li><li><b>Native apps</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>Swift · SwiftUI · Expo · React Native</small></li><li><b>Startup coaching</b><i aria-hidden="true"></i><span class="ok" aria-label="yes">✓</span><small>Program design · Portfolio · Startup Focus</small></li></ul><hr>
@@ -493,7 +538,11 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
   </div></section>
  <section id="bugle"><div class="lb-pair">
   <div class="lb-col">
-   <div class="lb-head"><h2>Le Bugle</h2><p>Weekly gatherings of things I read on the state of the industry.</p></div>
+   <div class="lb-head"><h2 class="lb-mast"><svg viewBox="120 56 1360 216" role="img" aria-label="Le Bugle">
+     <g id="subject-bugle"><image href="img/dusk/bugle.webp" x="845" y="72" width="600" height="150" preserveAspectRatio="xMidYMid meet"/></g>
+     <g id="title-masthead"><text x="715" y="206" text-anchor="middle" font-family="'DM Serif Display', Georgia, serif" font-size="148" font-weight="400" letter-spacing="4" fill="#f6efe4">LE BUGLE</text></g>
+     <g id="masthead-rules" stroke="#f6efe4" stroke-opacity=".85"><line x1="120" y1="252" x2="1480" y2="252" stroke-width="1.5"/><line x1="120" y1="259" x2="1480" y2="259" stroke-width="1"/></g>
+    </svg></h2><p>Weekly gatherings of things I read on the state of the industry.</p></div>
    <!-- bugle:start -->
    <article class="lb-tape">
     <div class="lb-meta"><span><b>No. 16</b> · Perth WA</span><time datetime="2026-12-04">04 Dec 2026</time></div>
@@ -564,7 +613,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
  <div class="foot"><span class="go">Read the case study <b>→</b></span><a class="host" href="https://onsilent.com">onsilent.com ↗</a></div></div></article></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
  <section id="workbench"><div class="wide-head"><div><div class="sh"><h2>On the work bench</h2><span class="note">the tinkering zone</span></div>
    <p>Open-source things I’ve made, and other people’s projects I keep picking up.</p></div></div>
-  <div class="bench"><div class="bench-grid">
+  <div class="bench"><div class="pegs" aria-hidden="true"><img src="img/dusk/masking-tape.webp" alt="" width="480" height="480" loading="lazy"><img src="img/dusk/screwdriver.webp" alt="" width="480" height="480" loading="lazy"><img src="img/dusk/soldering-iron.webp" alt="" width="480" height="480" loading="lazy"></div><img class="mug" src="img/dusk/lobster-mug.webp" alt="" width="480" height="480" loading="lazy" aria-hidden="true"><div class="bench-grid">
    <div class="made"><h3><img src="img/bench/pierresauvignon.png" alt="" width="64" height="64">Made here<span class="note" aria-hidden="true"></span></h3><div class="mine">
     <a class="tag-card" href="https://github.com/OnSilent-Pty-Ltd/LobsterOne-Mac"><span class="stamp">Apache 2.0</span>
      <span class="who"><img src="icons/lobsterone.png" alt="" width="64" height="64" loading="lazy"><span><small>OnSilent-Pty-Ltd /</small><strong>LobsterOne-Mac</strong></span></span>
@@ -588,9 +637,9 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
      <p>The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface.</p><span class="ft"><span><i style="--lc:#3572a5"></i>Python</span><b>★ 143k</b></span></a>
    </div></div>
   </div></div></section>
- <section id="offclock"><div class="sh"><h2>Off the clock</h2><span class="note">the rest of the team</span></div>
+ <section id="offclock"><div class="sh"><h2>Off the clock</h2><span class="note">the rest of the team</span><img class="sh-art kite" src="img/dusk/kite.webp" alt="" width="480" height="480" loading="lazy" aria-hidden="true"></div>
   <div class="mos"><button type="button" class="w2" data-ph="0" aria-label="Open photo: Weekends, wind permitting"><img src="img/pierre-kitesurf.jpg" alt="Pierre kitesurfing through the spray" loading="lazy" width="1100" height="733"><span>Weekends, wind permitting</span></button><button type="button" class="t" data-ph="1" aria-label="Open photo: Sunset shift, Perth"><img src="img/pierre-family-sunset.jpg" alt="Pierre at sunset with his youngest son on his shoulders" loading="lazy" width="825" height="1100"><span>Sunset shift, Perth</span></button><button type="button" class="t" data-ph="2" aria-label="Open photo: The morning standup"><img src="img/pierre-kitchen.jpg" alt="Pierre holding the baby at the kitchen table" loading="lazy" width="825" height="1100"><span>The morning standup</span></button><button type="button" class="" data-ph="3" aria-label="Open photo: The breakfast meeting"><img src="img/pierre-highchair.jpg" alt="Breakfast with the baby in a high chair" loading="lazy" width="1100" height="825"><span>The breakfast meeting</span></button><button type="button" class="" data-ph="4" aria-label="Open photo: Documentation review"><img src="img/pierre-reading.jpg" alt="Pierre reading a picture book with his son" loading="lazy" width="1100" height="825"><span>Documentation review</span></button><button type="button" class="t" data-ph="5" aria-label="Open photo: On call"><img src="img/pierre-cafe.jpg" alt="Pierre bottle-feeding the baby at a cafe" loading="lazy" width="825" height="1100"><span>On call</span></button><button type="button" class="t" data-ph="6" aria-label="Open photo: Negotiating with a local stakeholder"><img src="img/pierre-crab.jpg" alt="Pierre pretending to eat a small crab" loading="lazy" width="618" height="1100"><span>Negotiating with a local stakeholder</span></button><button type="button" class="w2" data-ph="7" aria-label="Open photo: The whole team, offsite"><img src="img/pierre-team.jpg" alt="Family selfie above a coastline" loading="lazy" width="1100" height="825"><span>The whole team, offsite</span></button><button type="button" class="w2" data-ph="8" aria-label="Open photo: The two little startups, on tour"><img src="img/pierre-pier.jpg" alt="Pierre on a pier with his two sons" loading="lazy" width="825" height="1100"><span>The two little startups, on tour</span></button></div></section>
- <section id="lens"><div class="wide-head"><div><div class="sh"><h2>Behind the lens</h2><span class="note">the slow hobby</span></div>
+ <section id="lens"><div class="wide-head"><div><div class="sh"><h2>Behind the lens</h2><span class="note">the slow hobby</span><img class="sh-art" src="img/dusk/film-camera.webp" alt="" width="480" height="480" loading="lazy" aria-hidden="true"></div>
    <p>A few favourites from my photography portfolio on 500px.</p></div>
   <a class="btn" href="https://500px.com/p/mcfull">See them all on 500px ↗</a></div>
   <div class="lens"><a href="https://500px.com/photo/TVFxtxf5Ep" style="--ar:1.499"><img src="img/lens/on-the-rise.jpg" alt="Kitesurfer mid-jump against a pale sky" loading="lazy" width="1024" height="683"><span class="cap">On the rise<b>↗</b></span></a><a href="https://500px.com/photo/DrmzM2hdTF" style="--ar:0.666"><img src="img/lens/tey-2016.jpg" alt="Black and white portrait of a smiling man in sunglasses and a cap" loading="lazy" width="733" height="1100"><span class="cap">Tey 2016<b>↗</b></span></a><a href="https://500px.com/photo/Vv0QAs1wDG" style="--ar:2.000"><img src="img/lens/shinny-shell.jpg" alt="Close-up of a Sydney Opera House shell against a deep blue sky" loading="lazy" width="1024" height="512"><span class="cap">Shinny shell<b>↗</b></span></a><a href="https://500px.com/photo/nUByKqRNvh" style="--ar:1.499"><img src="img/lens/canal-du-midi.jpg" alt="A barge moored under plane trees on the Canal du Midi" loading="lazy" width="1024" height="683"><span class="cap">Canal du Midi<b>↗</b></span></a><a href="https://500px.com/photo/gqZPCezaj5" style="--ar:1.499"><img src="img/lens/purple-queen.jpg" alt="A purple daisy against dark green leaves" loading="lazy" width="1024" height="683"><span class="cap">Purple Queen<b>↗</b></span></a><a href="https://500px.com/photo/vScnM5f8hy" style="--ar:0.666"><img src="img/lens/nb-5.jpg" alt="A green door numbered 5 in a weathered pink wall" loading="lazy" width="733" height="1100"><span class="cap">Nb 5<b>↗</b></span></a><a href="https://500px.com/photo/3o88IWnPnm" style="--ar:1.501"><img src="img/lens/the-path.jpg" alt="An avenue of tall trees in autumn light" loading="lazy" width="1024" height="682"><span class="cap">The Path<b>↗</b></span></a><a href="https://500px.com/photo/rypPlx3g4Q" style="--ar:1.852"><img src="img/lens/kitesurfing-sunset.jpg" alt="A kite lying on the sand at sunset" loading="lazy" width="1024" height="553"><span class="cap">Kitesurfing sunset over the lake<b>↗</b></span></a><a href="https://500px.com/photo/TVFwWZb9Ep" style="--ar:1.499"><img src="img/lens/cherry-on-the-lake.jpg" alt="A red car on a lakeside road above turquoise water" loading="lazy" width="1024" height="683"><span class="cap">Cherry on the lake<b>↗</b></span></a><a href="https://500px.com/photo/R6dlYfJyGm" style="--ar:0.652"><img src="img/lens/light-game.jpg" alt="Black and white photo of a child drawing" loading="lazy" width="717" height="1100"><span class="cap">Light game<b>↗</b></span></a><a href="https://500px.com/photo/XxUcs9q54V" style="--ar:1.499"><img src="img/lens/the-cordon.jpg" alt="Black and white long exposure of a rope fence running into calm water" loading="lazy" width="1024" height="683"><span class="cap">The Cordon<b>↗</b></span></a><a href="https://500px.com/photo/wnY7A5XcVf" style="--ar:1.499"><img src="img/lens/take-away.jpg" alt="A bird of prey lifting off a rock with food in its talons" loading="lazy" width="1024" height="683"><span class="cap">Take Away<b>↗</b></span></a><a href="https://500px.com/photo/hTMWbEUGES" style="--ar:1.499"><img src="img/lens/the-walk.jpg" alt="Two small figures walking across sand under a bright sun" loading="lazy" width="1024" height="683"><span class="cap">The Walk<b>↗</b></span></a><a href="https://500px.com/photo/41TwrtfyhS" style="--ar:1.499"><img src="img/lens/forest-gump.jpg" alt="Silhouette of a runner mid-stride against an orange sky" loading="lazy" width="1024" height="683"><span class="cap">Forest Gump<b>↗</b></span></a><a href="https://500px.com/photo/F0gg40UAC8" style="--ar:1.499"><img src="img/lens/morning-walk.jpg" alt="A lone walker on a misty canal path" loading="lazy" width="1024" height="683"><span class="cap">Morning Walk<b>↗</b></span></a></div></section>
@@ -623,6 +672,7 @@ footer nav{display:flex;gap:1.2rem}footer a:hover{color:var(--ink)}
  </g>
  <g fill="none" stroke="#1a1014" stroke-width="2" stroke-linecap="round" stroke-opacity=".75"><path d="M70 92q7-7 14 0q7-7 14 0"/><path d="M104 70q5-5 10 0q5-5 10 0"/></g>
 </svg></div></section>
+ <figure class="shore" aria-hidden="true"><img src="img/dusk/cottesloe-2800.webp" srcset="img/dusk/cottesloe-1400.webp 1400w, img/dusk/cottesloe-2800.webp 2800w" sizes="100vw" alt="" width="5632" height="704" loading="lazy"></figure>
  <footer><span>© Pierre Sauvignon · Made in Perth, between kitesurf sessions</span><nav><a href="https://www.linkedin.com/in/pierresauvignon">LinkedIn</a><a href="https://twitter.com/pierre_s">X</a><a href="https://github.com/pierresauvignon">GitHub</a></nav></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -713,6 +763,15 @@ box.querySelectorAll('.app').forEach(a=>{let sx,sy,lx,lt,vx=0,moved=false,id=nul
   a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
   a.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
   a.addEventListener('dragstart',e=>e.preventDefault())})})();
+</script>
+<script>
+// dusk stage: once every layer has loaded, swap the flat plate for the layers; each moves down at scrollY * depth, so deeper ones drift slower, and the night sky fades in
+(()=>{const st=document.querySelector('.stage'),sc=st&&st.querySelector('.scene');if(!sc||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const ly=[...sc.querySelectorAll('.ly')];let raf=0;
+ const draw=()=>{raf=0;const H=st.offsetHeight,y=Math.min(scrollY,H);ly.forEach(l=>l.style.setProperty('--py',(y*+l.dataset.depth).toFixed(1)+'px'));
+  const t=Math.max(0,Math.min(1,(y/H-.05)/.6));st.style.setProperty('--night',(t*t*(3-2*t)).toFixed(3))};
+ Promise.all(ly.map(l=>l.decode().catch(()=>{}))).then(()=>{sc.classList.add('live');draw();
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',draw)})})();
 </script>
 </body>
 </html>
